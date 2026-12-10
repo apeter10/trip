@@ -55,14 +55,19 @@ function ok(cond, msg) { if (cond) console.log('  ✓ ' + msg); else { fails++; 
         d.mapSeq.forEach(s => { refs.add(s.id); if (!P[s.id]) missing.push('mapSeq:' + s.id); });
         refs.add(d.hotelId); if (!P[d.hotelId]) missing.push('hotel:' + d.hotelId); });
       const orphans = Object.keys(P).filter(k => !refs.has(k));
-      const badCoord = Object.keys(P).filter(k => typeof P[k].lat !== 'number' || typeof P[k].lng !== 'number' ||
-        P[k].lat < 30 || P[k].lat > 36 || P[k].lng < 128 || P[k].lng > 133);
+      const inSeq = new Set(); DAYS.forEach(d => d.mapSeq.forEach(s => inSeq.add(s.id)));
+      const hasC = k => typeof P[k].lat === 'number' && typeof P[k].lng === 'number';
+      const noCoord = Object.keys(P).filter(k => !hasC(k));
+      const badCoord = Object.keys(P).filter(k => (inSeq.has(k) && !hasC(k)) || (('lat' in P[k] || 'lng' in P[k]) && !hasC(k)) ||
+        (hasC(k) && (P[k].lat < 30 || P[k].lat > 36 || P[k].lng < 128 || P[k].lng > 133)));
+      const seqEnds = DAYS.map(d => d.mapSeq[0].id + '>' + d.mapSeq[d.mapSeq.length - 1].id);
+      const noFields = Object.keys(P).filter(k => !P[k].addr || !P[k].hours || !P[k].tel || !P[k].q || !P[k].zh);
       const seqLens = DAYS.map(d => d.mapSeq.length);
       const dayTimes = DAYS.map(d => d.items.map(i => i.t));
       const anchors = [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1));
       const deadAnchors = anchors.filter(id => id && !document.getElementById(id));
       const txt = document.body.innerText;
-      return { days: DAYS.length, nP: Object.keys(P).length, missing, orphans, badCoord, seqLens, dayTimes,
+      return { days: DAYS.length, nP: Object.keys(P).length, missing, orphans, badCoord, noCoord, seqEnds, noFields, seqLens, dayTimes,
         deadAnchors, hasUndefined: /undefined|NaN|\[object Object\]/.test(txt), txt,
         mock: window.__mock, mapsOK: window.__mapsOK, fallback: !!window.__mapsFallback,
         legs: DAYS.map(d => document.getElementById('leg-day' + d.n).innerText),
@@ -77,7 +82,9 @@ function ok(cond, msg) { if (cond) console.log('  ✓ ' + msg); else { fails++; 
     ok(errors.length === 0, 'no JS errors' + (errors.length ? ' → ' + errors.join(' | ') : ''));
     ok(info.missing.length === 0, 'DAYS 內所有 id 都存在於 P' + (info.missing.length ? ' → ' + info.missing : ''));
     ok(info.orphans.length === 0, 'P 沒有未被引用的地點' + (info.orphans.length ? ' → ' + info.orphans : ''));
-    ok(info.badCoord.length === 0, '所有地點都有落在九州範圍的數值座標' + (info.badCoord.length ? ' → ' + info.badCoord : ''));
+    ok(info.badCoord.length === 0, '地圖用到的地點都有落在九州範圍的數值座標' + (info.badCoord.length ? ' → ' + info.badCoord : ''));
+    console.log('    無座標（不在地圖上）的地點：' + (info.noCoord.join(',') || '無') + '｜各日起訖：' + info.seqEnds.join(' / '));
+    ok(info.noFields.length === 0, '每個地點都有 名稱/地址/電話/營業時間/查詢字串 欄位' + (info.noFields.length ? ' → ' + info.noFields : ''));
     ok(info.deadAnchors.length === 0, '無失效錨點' + (info.deadAnchors.length ? ' → ' + info.deadAnchors : ''));
     ok(!info.hasUndefined, '頁面文字沒有 undefined/NaN/[object Object]');
     ok(/noindex/.test(info.robots) && /noindex/.test(info.gbot), 'noindex meta：' + info.robots + ' / ' + info.gbot);

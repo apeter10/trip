@@ -61,20 +61,23 @@ function telLink(tel){
       if(it.pdrive&&it.pdrive!=="—")
         html+='<div class="seglog">↳ 與上一站：'+it.pdrive+(it.pdist&&it.pdist!=="—"?'　距離 '+it.pdist:'')+'</div>';
       html+='<dl>';
-      if(p.ja&&p.ja!==p.zh) html+='<dt>日文名</dt><dd>'+p.ja+'</dd>';
-      if(p.addr) html+='<dt>地址</dt><dd>'+p.addr+'</dd>';
-      if(p.tel) html+='<dt>電話</dt><dd>'+telLink(p.tel)+'</dd>';
-      if(p.hours) html+='<dt>營業時間</dt><dd>'+p.hours+'</dd>';
-      if(p.closed) html+='<dt>公休日</dt><dd>'+p.closed+'</dd>';
-      if(p.price) html+='<dt>'+(isMeal(p)?'預算':p.cat==="住宿"?'房價':'票價')+'</dt><dd>'+p.price+'</dd>';
-      if(p.dwell&&p.dwell!=="—"&&it.role!=="move") html+='<dt>建議停留</dt><dd>'+p.dwell+'</dd>';
-      if(p.kid&&p.kid!=="—") html+='<dt>親子</dt><dd>'+p.kid+'</dd>';
-      if(isMeal(p)||p.veg){
-        html+='<dt>飲食</dt><dd>'+(p.veg?p.veg+'｜':'')+'蛋奶素：'+(p.lo||'—')+'｜去五辛：'+(p.fs||'—')+'</dd>';
+      /* it.brief：同一地點當天已列過（或只是出發／返回住宿）時，只顯示注意事項，不重複整張資料卡 */
+      if(!it.brief){
+        if(p.ja&&p.ja!==p.zh) html+='<dt>日文名</dt><dd>'+p.ja+'</dd>';
+        if(p.addr) html+='<dt>地址</dt><dd>'+p.addr+'</dd>';
+        if(p.tel) html+='<dt>電話</dt><dd>'+telLink(p.tel)+'</dd>';
+        if(p.hours) html+='<dt>營業時間</dt><dd>'+p.hours+'</dd>';
+        if(p.closed) html+='<dt>公休日</dt><dd>'+p.closed+'</dd>';
+        if(p.price) html+='<dt>'+(isMeal(p)?'預算':p.cat==="住宿"?'房價':'票價')+'</dt><dd>'+p.price+'</dd>';
+        if(p.dwell&&p.dwell!=="—"&&it.role!=="move") html+='<dt>建議停留</dt><dd>'+p.dwell+'</dd>';
+        if(p.kid&&p.kid!=="—") html+='<dt>'+(p.cat==="住宿"?'房型設施':'親子')+'</dt><dd>'+p.kid+'</dd>';
+        if(isMeal(p)||p.veg){
+          html+='<dt>飲食</dt><dd>'+(p.veg?p.veg+'｜':'')+'蛋奶素：'+(p.lo||'—')+'｜去五辛：'+(p.fs||'—')+'</dd>';
+        }
+        if(p.confirm) html+='<dt style="color:#e0b15a">待確認</dt><dd>'+p.confirm+'</dd>';
       }
-      if(p.confirm) html+='<dt style="color:#e0b15a">待確認</dt><dd>'+p.confirm+'</dd>';
       if(it.x) html+='<dt>注意事項</dt><dd>'+it.x+'</dd>';
-      if(p.note) html+='<dt>備註</dt><dd class="small">'+p.note+'</dd>';
+      if(!it.brief&&p.note) html+='<dt>備註</dt><dd class="small">'+p.note+'</dd>';
       html+='</dl>';
       html+='</div>';
     });
