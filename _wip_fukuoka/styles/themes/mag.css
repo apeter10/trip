@@ -1,0 +1,122 @@
+/* ===== D 雜誌：白底黑字、粗細線條分欄、明體大標題，只用一個紅色強調 ===== */
+.T:root{
+  color-scheme:light;
+  --bg:#ffffff; --card:#ffffff; --ink:#111111; --sub:#555555; --line:#d9d9d9;
+  --brand:#111111; --brand-d:#111111; --accent:#d4351c;
+  --ok:#1e6b3a; --okbg:#ffffff; --warn:#8a5a00; --warnbg:#ffffff; --bad:#d4351c; --badbg:#ffffff;
+  --shadow:none;
+  --serif:"Songti TC","Hiragino Mincho ProN","Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","PMingLiU",serif;
+}
+.T body{font-family:"PingFang TC","Hiragino Sans","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75}
+.T a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.T a:hover{color:var(--accent)}
+.T code{background:#f0f0f0;color:#111}
+
+.T header.hero{background:#fff;color:#111;border-top:10px solid #111;padding:30px 18px 0}
+.T header.hero .wrap::before{content:"KYUSHU ROAD TRIP · SPRING 2027";display:block;font-size:.72rem;font-weight:800;letter-spacing:.24em;color:var(--accent);margin-bottom:14px}
+.T header.hero h1{font-family:var(--serif);font-weight:900;font-size:2.7rem;line-height:1.2;letter-spacing:.01em;margin:0 0 16px}
+.T header.hero p{color:var(--sub);opacity:1}
+.T .toc{gap:2px 20px;margin-top:22px;padding:10px 0;border-top:1px solid #111;border-bottom:1px solid #111}
+.T .toc a{background:none;border:none;border-radius:0;box-shadow:none;padding:4px 0;color:#111;font-weight:800;font-size:.84rem;letter-spacing:.06em;text-decoration:none}
+.T .toc a:hover{color:var(--accent);text-decoration:none}
+
+.T .container{padding-bottom:70px}
+.T section{margin-top:54px}
+.T h2.sec{font-family:var(--serif);font-weight:900;font-size:1.75rem;color:#111;border-left:none;border-top:5px solid #111;padding:12px 0 0;margin:0 0 18px;letter-spacing:.02em}
+.T h3{font-family:var(--serif);font-weight:700;color:#111;font-size:1.12rem}
+.T .card{background:none;border:none;border-top:1px solid #111;border-radius:0;box-shadow:none;padding:14px 0 4px;margin-bottom:20px}
+.T .grid2{gap:6px 36px}
+.T .grid3{gap:6px 30px}
+
+.T .banner{border-radius:0;padding:16px 18px}
+.T .banner.alert{background:#fff;border:2px solid var(--accent);color:#111}
+.T .banner.note{background:#fff;border:1px solid #111;color:#111}
+.T .banner.good{background:#fff;border:1px solid #1e6b3a;color:#111}
+.T #status .banner > b:first-child{display:block;font-family:var(--serif);font-size:1.08rem;margin-bottom:4px}
+.T #status .banner.alert > b:first-child{color:var(--accent)}
+
+.T .pill{background:none;border:1px solid currentColor;border-radius:0;padding:0 6px;font-size:.7rem;font-weight:700;letter-spacing:.04em;line-height:1.6}
+.T .p-in{background:none;color:#1d4f91}
+.T .p-out{background:none;color:#9a4a00}
+.T .p-both{background:none;color:#0d6b5f}
+.T .p-ok{background:none;color:#1e6b3a}
+.T .p-warn{background:none;color:#8a5a00}
+.T .p-bad{background:var(--accent);color:#fff;border-color:var(--accent)}
+.T .p-kid{background:none;color:#5b3fa8}
+.T .p-cat{background:#111;color:#fff;border-color:#111}
+.T .tag-rate{color:#8a5a00}
+
+.T .tablewrap{box-shadow:none;border-radius:0}
+.T table{background:none;border-radius:0;border-top:3px solid #111;border-bottom:1px solid #111}
+.T th,.T td{border:none;border-bottom:1px solid var(--line);padding:10px 12px 10px 0}
+.T th{background:#fff;color:#111;font-size:.76rem;letter-spacing:.1em;border-bottom:1px solid #111}
+.T tbody tr:last-child td{border-bottom:none}
+
+.T #dayContainer{counter-reset:day}
+.T .day{counter-increment:day;border:none;border-top:8px solid #111;border-radius:0;background:none;box-shadow:none;overflow:visible;margin-bottom:60px}
+.T .day-head{background:none;color:#111;padding:16px 0 14px;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:start;border-bottom:1px solid #111}
+.T .day-head::before{content:counter(day,decimal-leading-zero);grid-row:1 / span 2;font-family:var(--serif);font-weight:900;font-size:4rem;line-height:.95;color:var(--accent);letter-spacing:-.02em}
+.T .day-head h3{font-family:var(--serif);font-weight:900;color:#111;font-size:1.4rem;line-height:1.35}
+.T .day-head .meta{color:var(--sub);opacity:1;margin-top:6px}
+.T .day-body{padding:4px 0 0}
+.T .seg-label{font-size:.76rem;font-weight:800;letter-spacing:.24em;color:#111;border-bottom:none;border-top:1px solid #111;padding:8px 0 0;margin:26px 0 2px}
+
+.T .stop{border:none;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0 16px;margin:0}
+.T .stop.move{background:none}
+.T .stop .top{gap:4px 10px}
+.T .stop .time{flex:0 0 3.7rem;font-size:1.05rem;font-weight:800;color:#111}
+.T .stop.meal .time{color:var(--accent)}
+.T .stop .name{font-family:var(--serif);font-weight:700;font-size:1.1rem}
+.T .stop .name a{text-decoration-thickness:1px}
+.T .stop dt{color:#111;font-size:.74rem;font-weight:800;letter-spacing:.06em;padding-top:.15em}
+.T .stop dt[style]{color:var(--accent)!important}
+.T .stop dd b[style]{color:var(--accent)!important}
+
+.T .mapbox{border:1px solid #111;border-radius:0;background:#f2f2f2}
+.T .mapbox a{text-decoration:none}
+.T .mapfallback{border:1px solid #111;border-radius:0;background:#fafafa}
+.T .mf-head{color:#111}
+.T .mapstop{background:#fff;border:1px solid var(--line);border-radius:0;text-decoration:none}
+.T .mapstop:hover{background:#f3f3f3}
+.T .leglist{background:none;border:none;border-top:1px solid #111;border-bottom:1px solid #111;border-radius:0;padding:10px 0;color:var(--sub)}
+.T .legline span[style]{color:var(--accent)!important}
+.T .btnlink{background:#111;border-radius:0;padding:9px 18px;letter-spacing:.06em;text-decoration:none}
+.T .btnlink:hover{background:var(--accent)}
+.T .src{color:#666}
+.T p.small[style*="color"]{color:#a32a14!important}
+.T footer{background:#111;color:#d6d6d6}
+.T footer code{background:#2b2b2b;color:#fff}
+
+@media (min-width:561px){
+  .T .stop .seglog,.T .stop dl{margin-left:calc(3.7rem + 10px)}
+}
+@media (max-width:768px){
+  .T header.hero{padding:24px 14px 0;border-top-width:8px}
+  .T header.hero h1{font-size:1.9rem}
+  .T section{margin-top:44px}
+  .T h2.sec{font-size:1.45rem}
+  .T .card{padding:12px 0 2px}
+  .T .banner{padding:14px}
+  .T .day{margin-bottom:48px}
+  .T .day-head{padding:14px 0 12px;column-gap:14px}
+  .T .day-head::before{font-size:3.1rem}
+  .T .day-head h3{font-size:1.2rem}
+  .T .day-body{padding:2px 0 0}
+  .T .toc a{padding:8px 0}
+}
+@media (max-width:560px){
+  .T header.hero h1{font-size:1.62rem;line-height:1.25}
+  .T h2.sec{font-size:1.32rem}
+  .T .seg-label{font-size:.74rem}
+  .T .stop{padding:13px 0 15px}
+  .T .stop .name{font-size:1.04rem}
+  .T table{border:none}
+  .T table tr{background:none;border:none;border-top:3px solid #111;border-radius:0;box-shadow:none;margin-bottom:22px}
+  .T table td{display:block;position:relative;padding:9px 0 9px 92px;min-height:calc(1.75em + 18px);border:none;border-bottom:1px solid var(--line)}
+  .T table td::before{position:absolute;left:0;top:10px;width:84px;color:#111;font-size:.76rem;letter-spacing:.08em}
+  .T tbody tr:last-child td{border-bottom:1px solid var(--line)}
+  .T table td:last-child,.T tbody tr:last-child td:last-child{border-bottom:none}
+  .T .stop dl{grid-template-columns:4.7em 1fr;gap:5px 10px}
+  .T .stop dt{margin-top:0}
+  .T .stop dd{margin:0}
+}
