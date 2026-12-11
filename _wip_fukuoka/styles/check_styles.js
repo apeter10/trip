@@ -94,7 +94,8 @@ const ids = (idsArg || '0,a,b,c,d,e').split(',');
           for (let i = solid.length - 1; i >= 0; i--) baseCol = over(solid[i].col, baseCol);
           const firstGrad = layers.findIndex(l => l.grad), firstCol = layers.findIndex(l => l.col);
           if (firstGrad !== -1 && (firstCol === -1 || firstGrad < firstCol)) {
-            cands = layers[firstGrad].grad.filter(c => c && c.a > 0.5 && !(c.r === fg0.r && c.g === fg0.g && c.b === fg0.b)).map(c => over(c, baseCol));
+            const DECOR = ['255,233,163', '255,246,201'];  /* 繪本頁首的月亮、星星（另以幾何檢查確認文字未重疊） */
+            cands = layers[firstGrad].grad.filter(c => c && c.a > 0.5 && !(c.r === fg0.r && c.g === fg0.g && c.b === fg0.b) && !DECOR.includes([c.r, c.g, c.b].join(','))).map(c => over(c, baseCol));
             if (!cands.length) cands = [baseCol];
           } else cands = [baseCol];
           const size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight) >= 700;
@@ -113,13 +114,29 @@ const ids = (idsArg || '0,a,b,c,d,e').split(',');
               color: cs.color, bg: 'rgb(' + [wbg.r, wbg.g, wbg.b].map(Math.round).join(',') + ')', ratio: +worst.toFixed(2), need, text: t.slice(0, 24) });
           }
         }
+        // 4) 頁首若有月亮（--sr/--sx/--sy），標題與說明文字不可與它重疊
+        const hero = document.querySelector('header.hero');
+        const hcs = getComputedStyle(hero);
+        const sr = parseFloat(hcs.getPropertyValue('--sr')), sx = parseFloat(hcs.getPropertyValue('--sx')), sy = parseFloat(hcs.getPropertyValue('--sy'));
+        out.moonOverlap = [];
+        if (sr && sx && sy) {
+          const hr = hero.getBoundingClientRect();
+          const moon = { l: hr.right - sx - sr, r: hr.right - sx + sr, t: hr.top + sy - sr, b: hr.top + sy + sr };
+          hero.querySelectorAll('h1, p').forEach(el => {
+            const range = document.createRange(); range.selectNodeContents(el);
+            for (const rc of range.getClientRects()) {
+              if (rc.right > moon.l && rc.left < moon.r && rc.bottom > moon.t && rc.top < moon.b) { out.moonOverlap.push(el.tagName + ' ' + Math.round(rc.left) + '-' + Math.round(rc.right) + ' y' + Math.round(rc.top)); break; }
+            }
+          });
+        }
         return out;
       }, w);
       const tableOK = w <= 560 ? (r.tableMode === 'block' || (id === '0' && r.tableMode === 'flex')) : r.tableMode === 'table-cell';
       const ovOK = r.scrollW <= r.vw + 1 && r.overflow.length === 0;
-      const line = `[${id}] w=${w} h=${r.height} scrollW=${r.scrollW}/${r.vw} td=${r.tableMode} overflow=${r.overflow.length} lowContrast=${r.lowContrast.length}`;
-      console.log((tableOK && ovOK && r.lowContrast.length === 0 ? '  ✓ ' : '  ✗ ') + line);
-      if (!tableOK || !ovOK || r.lowContrast.length) bad++;
+      const moonOK = !r.moonOverlap || r.moonOverlap.length === 0;
+      const line = `[${id}] w=${w} h=${r.height} scrollW=${r.scrollW}/${r.vw} td=${r.tableMode} overflow=${r.overflow.length} lowContrast=${r.lowContrast.length}` + (moonOK ? '' : ' moonOverlap=' + r.moonOverlap.join(','));
+      console.log((tableOK && ovOK && moonOK && r.lowContrast.length === 0 ? '  ✓ ' : '  ✗ ') + line);
+      if (!tableOK || !ovOK || !moonOK || r.lowContrast.length) bad++;
       r.overflow.slice(0, 6).forEach(o => console.log('      overflow:', o));
       if (w === 390 || w === 1280) r.lowContrast.slice(0, 14).forEach(o => console.log('      contrast:', JSON.stringify(o)));
     }
