@@ -172,6 +172,148 @@
                      color:var(--brand-d);white-space:nowrap}
     table td a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px}
   }
+
+  /* ============================================================
+     風格樣式（接在原樣式之後覆寫）
+     ============================================================ */
+  /* ===== E 繪本（深色）：夜空靛藍底、月亮與星星、米白粗框，每天一個粉彩色塊 ===== */
+  html:root{
+    color-scheme:dark;
+    --bg:#171a33; --card:#22264d; --ink:#f3eedd; --sub:#b4b9d6; --line:#3b4180;
+    --brand:#9cc7ff; --brand-d:#bcd9ff; --accent:#ffcf4a;
+    --ok:#1a1f3d; --okbg:#a8e6bf; --warn:#1a1f3d; --warnbg:#ffe07a; --bad:#1a1f3d; --badbg:#ff9f95;
+    --shadow:4px 4px 0 #0b0d1f;
+    --dc:#ffcf4a; --cream:#ebe4cf; --deep:#0b0d1f; --navy:#1a1f3d; --tile:#2a2f5c; --peri:#5a61a6;
+  }
+  html body{font-family:"PingFang TC","Hiragino Sans","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-color:var(--bg);background-image:radial-gradient(#2b3063 1.2px,transparent 1.5px);background-size:22px 22px}
+  html a{color:var(--brand);font-weight:600}
+  html code{background:#3a3f73;color:var(--ink)}
+
+  /* 頁首：夜空、彎月、星星與小山 */
+  html header.hero{--sr:40px;--sx:88px;--sy:72px;color:var(--ink);padding:34px 18px 34px;border-bottom:3px solid var(--deep);
+    background:
+      radial-gradient(circle at calc(100% - var(--sx) - 17px) calc(var(--sy) - 11px),#141736 0 calc(var(--sr) - 6px),transparent calc(var(--sr) - 5px)),
+      radial-gradient(circle at calc(100% - var(--sx)) var(--sy),#ffe9a3 0 var(--sr),transparent calc(var(--sr) + 1px)),
+      radial-gradient(circle at 12% 13px,#fff6c9 0 1.5px,transparent 2.1px),
+      radial-gradient(circle at 31% 21px,#fff6c9 0 1.1px,transparent 1.7px),
+      radial-gradient(circle at 48% 10px,#fff6c9 0 1.4px,transparent 2px),
+      radial-gradient(circle at 66% 18px,#fff6c9 0 1.1px,transparent 1.7px),
+      radial-gradient(circle at calc(100% - 26px) 22px,#fff6c9 0 1.5px,transparent 2.1px),
+      radial-gradient(ellipse 46% 74px at 16% 100%,#1f4d4a 0 99%,transparent 100%),
+      radial-gradient(ellipse 52% 54px at 82% 100%,#173f3d 0 99%,transparent 100%),
+      #141736}
+  html header.hero h1{font-weight:800;font-size:1.8rem;line-height:1.35;letter-spacing:.02em;margin:0 0 10px;max-width:calc(100% - 150px);color:#fff8e6}
+  html header.hero p{opacity:1;color:#dcd9ea;font-weight:500;max-width:calc(100% - 150px)}
+  html .toc{gap:10px;margin-top:18px}
+  html .toc a{background:#fff;border:2px solid var(--deep);border-radius:999px;box-shadow:3px 3px 0 var(--deep);color:var(--navy);font-weight:700;padding:5px 14px}
+  html .toc a:hover{text-decoration:none;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--deep)}
+  html .toc a:nth-child(1){background:#ffb8ae}
+  html .toc a:nth-child(2){background:#ffe07a}
+  html .toc a:nth-child(3){background:#a8e6bf}
+  html .toc a:nth-child(4){background:#b9dcff}
+  html .toc a:nth-child(5){background:#ffc2dc}
+  html .toc a:nth-child(6){background:#d6c9ff}
+  html .toc a:nth-child(7){background:#ffd0a0}
+
+  html section{margin-top:40px}
+  html h2.sec{display:inline-block;background:#ffcf4a;color:var(--navy);border:2.5px solid var(--deep);border-radius:16px;box-shadow:4px 4px 0 var(--deep);
+    padding:7px 18px;margin:0 0 20px;font-size:1.18rem;font-weight:800;transform:rotate(-1.2deg)}
+  html #overview h2.sec{background:#8fd3a8}
+  html #days h2.sec{background:#9cc7ff}
+  html #veg h2.sec{background:#ffb0cf}
+  html #weather h2.sec{background:#baa8f7}
+  html #cost h2.sec{background:#ffbe7a}
+  html h3{color:var(--ink);font-weight:800}
+  html .card{background:var(--card);border:2px solid var(--cream);border-radius:18px;box-shadow:var(--shadow)}
+  html .card .card{box-shadow:none;border-color:var(--peri);background:var(--tile);border-radius:14px}
+
+  html .banner{border-radius:18px;box-shadow:var(--shadow)}
+  html .banner.alert{background:#45202b;border:2.5px solid #ff9c8f;color:var(--ink)}
+  html .banner.note{background:#3a3216;border:2.5px solid #ffcf4a;color:var(--ink)}
+  html .banner.good{background:#17392b;border:2.5px solid #8fd3a8;color:var(--ink)}
+  html #status .banner > b:first-child{font-size:1.02rem}
+  html .day-body .banner.note,html .day-body .banner.alert{box-shadow:none;border-width:2px;border-style:dashed}
+
+  html .pill{border:1.5px solid var(--deep);font-weight:700;padding:0 9px}
+  html .p-in{background:#b9dcff;color:var(--navy)}
+  html .p-out{background:#ffd9a3;color:var(--navy)}
+  html .p-both{background:#a9e6d3;color:var(--navy)}
+  html .p-ok{background:#a8e6bf;color:var(--navy)}
+  html .p-warn{background:#ffe07a;color:var(--navy)}
+  html .p-bad{background:#ff9f95;color:var(--navy)}
+  html .p-kid{background:#d6c9ff;color:var(--navy)}
+  html .p-cat{background:var(--cream);color:var(--navy)}
+  html .tag-rate{color:#ffe07a}
+
+  html .tablewrap{border:2px solid var(--cream);border-radius:18px;box-shadow:var(--shadow);background:var(--card)}
+  html table{background:var(--card);border-radius:0}
+  html th,html td{border:none;border-bottom:1.5px dashed var(--line)}
+  html th{background:#9cc7ff;color:var(--navy);border-bottom:2.5px solid var(--deep)}
+  html #vegTable th{background:#ffb0cf}
+  html #costTable th{background:#ffbe7a}
+  html tbody tr:last-child td{border-bottom:none}
+
+  html .day{border:2.5px solid var(--cream);border-radius:24px;background:var(--card);box-shadow:5px 5px 0 var(--dc);margin-bottom:30px}
+  html .day:nth-child(7n+1){--dc:#ffcf4a}
+  html .day:nth-child(7n+2){--dc:#8fd3a8}
+  html .day:nth-child(7n+3){--dc:#ff9c8f}
+  html .day:nth-child(7n+4){--dc:#9cc7ff}
+  html .day:nth-child(7n+5){--dc:#ffb0cf}
+  html .day:nth-child(7n+6){--dc:#baa8f7}
+  html .day:nth-child(7n+7){--dc:#ffbe7a}
+  html .day-head{background:var(--dc);color:var(--navy);border-bottom:2.5px solid var(--deep);padding:14px 18px}
+  html .day-head h3{color:var(--navy);font-weight:800;font-size:1.2rem}
+  html .day-head .meta{color:var(--navy);opacity:1}
+  html .seg-label{display:inline-block;background:var(--cream);color:var(--navy);border-radius:999px;border-bottom:none;padding:3px 14px 3px 10px;font-size:.84rem;margin:18px 0 4px}
+
+  html .stop{border:2px solid var(--peri);border-radius:16px;background:var(--tile);padding:12px 14px;margin:10px 0}
+  html .stop.meal{background:#302b58;border-left-color:var(--peri)}
+  html .stop.market{background:#27306a;border-left-color:var(--peri)}
+  html .stop.move{background:#1e2247;border-style:dashed;border-left-color:var(--peri)}
+  html .stop .time{background:var(--dc);border:1.5px solid var(--deep);border-radius:999px;padding:0 10px;color:var(--navy);font-weight:800;line-height:1.6}
+  html .stop .name a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--dc);text-decoration-thickness:3px;text-underline-offset:3px}
+  html .stop dt{color:#c9cde6}
+
+  html .mapbox{border:2.5px solid var(--cream);border-radius:18px;background:var(--tile)}
+  html .mapbox a{color:#1b3f9e;font-weight:inherit}
+  html .mapfallback{background:#1e2247;border:2px dashed #7c84c9;border-radius:18px}
+  html .mf-head{color:var(--ink)}
+  html .mapstop{background:var(--tile);border:2px solid var(--peri);border-radius:999px}
+  html .mapstop:hover{background:#343a70}
+  html .leglist{background:#1e2247;border:2px dashed var(--peri);border-radius:16px;color:var(--sub)}
+  html .legline{border-bottom:1.5px dashed var(--line)}
+  html .btnlink{background:#ffcf4a;color:var(--navy)!important;border-radius:999px;padding:8px 18px;font-weight:800;box-shadow:3px 3px 0 var(--deep)}
+  html .btnlink:hover{background:#ffe07a}
+  html .src{color:#9aa0c6}
+  html footer{background:#0e1024;color:#c9cde6}
+  html footer code{background:var(--tile);color:#fff}
+
+  @media (max-width:768px){
+    html header.hero{--sr:22px;--sx:38px;--sy:36px;padding:26px 14px 30px}
+    html header.hero h1{font-size:1.45rem;max-width:calc(100% - 72px)}
+    html header.hero p{max-width:none}
+    html section{margin-top:32px}
+    html h2.sec{font-size:1.08rem;padding:6px 15px}
+    html .day-head{padding:12px 14px}
+    html .day-head h3{font-size:1.06rem}
+    html .toc a{padding:8px 14px}
+  }
+  @media (max-width:560px){
+    html header.hero h1{font-size:1.3rem;line-height:1.4}
+    html h2.sec{font-size:1.04rem}
+    html .btnlink{padding:10px 18px}
+    html .tablewrap{border:none;border-radius:0;box-shadow:none;background:transparent}
+    html table{background:transparent}
+    html table tr{background:var(--card);border:2px solid var(--cream);border-radius:18px;box-shadow:3px 3px 0 var(--deep);margin-bottom:16px}
+    html table td{display:block;position:relative;padding:8px 12px 8px 104px;min-height:calc(1.65em + 16px);border:none;border-bottom:1.5px dashed var(--line)}
+    html table td::before{position:absolute;left:12px;top:8px;width:84px;color:#ffd76a}
+    html tbody tr:last-child td{border-bottom:1.5px dashed var(--line)}
+    html table td:last-child,html tbody tr:last-child td:last-child{border-bottom:none}
+    html .stop dl{grid-template-columns:4.7em 1fr;gap:5px 10px}
+    html .stop dt{margin-top:0}
+    html .stop dd{margin:0}
+  }
 </style>
 </head>
 <body>
